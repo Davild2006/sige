@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog CNSA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #222222;
+      --primary: #4f46e5;
+      --card: #f3f4f6;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --text: #e5e7eb;
+      --primary: #38bdf8;
+      --card: #020617;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--card);
+      align-items: center;
+      padding: 10px;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .menu {
+      display: flex;
+      gap: 16px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: bold;
+    }
+
+    .menu a:hover {
+      color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      
+    }
+
+    button, select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+
+    main {
+    margin-top: 90px;
+    }
+
+    .card {
+      font-weight: bold;
+    }
+  /*Css de chat boot*/
+        
+        #botaoChat{
+    position: fixed;
+    bottom: 2px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+#janelaChat{
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 280px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0.3);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+#topoChat{
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;    
+}
+#mensagens{
+    height: 220px;
+    overflow-y: auto;
+    padding: 10px;
+    font-size: 14px;
+    color: green;
+}
+#areaInput{
+    display: flex;
+    border-top: 1px solid #ccc;
+   
+}
+#entrada{
+    flex: 1;
+    border: none;
+    padding: 8px;
+}
+#entrada:focus{
+    outline: none;
+}
+#enviar{
+    border: none;
+    background-color: #007bff;
+    color: white;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+  
+  .centro{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer {
+  text-align: center;
+    padding: 20px;
+  background: var(--bg);
+      color: var(--text);
+    margin-top: 200px;
+    border-top: 1px solid gray;
+}
+  span{
+    color: darkgoldenrod;
+  }
+.imagem{
+  background-image: url(cnsa.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 50vh;
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+  .content{
+    border: 1px solid gray;
+    height: auto;
+    padding: 10px;
+    margin: 40px 8px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .spa{
+   margin: 0 8px;
+  }
+  .letra{
+    text-align: center;
+    margin-top: 40px;
+  }
+  .color{
+    border-left: 5px solid darkgoldenrod;
+  }
+  .color2{
+    border-left: 5px solid #007bff;
+  }
+  .color3{
+    border-left: 5px solid darkgoldenrod;
+  }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><span>S</span>IGE-CNSA</h1>
+    
+    <div class="centro">
+      
+    <nav class="menu">
+      <a href="#home" data-i18n="home">Início</a>
+      <a href="#sobre" data-i18n="about">Sobre</a>
+      <a href="#contato" data-i18n="contact">Contacto</a>
+      <a href="#projecto" data-i18n="project">Projecto</a>
+    </nav>
+
+    <div class="actions">
+      
+      <select id="langSelect">
+        <option value="pt">PT</option>
+        <option value="en">EN</option>
+      </select>
+
+      <button id="themeBtn">🌙</button>
+    </div>
+      
+    </div>
+  </header>
+
+  <main>
+    <div class="imagem">
+      <div class="card">
+        <h1 data-i18n="title">Bem-vindo à CNSA</h1>
+      <p data-i18n="text">
+       Conectando a tecnologia e a educação num só lugar.
+      </p>
+    </div>
+    </div>
+    
+
+     <button id="botaoChat" onclick="toggleChat()">💻</button> 
+    
+    <div id="janelaChat">
+        <div id="topoChat">
+            Assistente
+            <span onclick="toggleChat()" style="cursor:pointer">x</span>
+        </div>
+        <div id="mensagens"></div>
+        <div id="areaInput">
+            <input type="text" id="entrada" placeholder="Digite..." onkeypress="if(event.key==='Enter') enviar()">
+            <button id="enviar" onclick="enviar()">▶</button>
+        </div>
+    </div>
+    
+    
+    <!---Single Page Aplication--->
+    
+    <!---SPA HOME----->
+    <section id="home">
+      <div class="letra">
+      <h3 data-i18n="cursos">Quais são os cursos disponiveis?</h3>
+    </div>
+    <div class="conteiners">
+      <div class="content color" >
+        <h3 data-i18n="infor">Informática</h3><br>
+        <p data-i18n="infor2"><b>Descrição: </b>O curso de Informática é um programa de estudos que visa fornecer aos alunos conhecimentos e habilidades em tecnologia da informação e comunicação.</p>
+        <p data-i18n="infor3"><b>Objetivos: </b>Desenvolver habilidades em programação, desenvolvimento de software, redes de computadores, segurança da informação e gestão de sistemas.</p>
+        <p data-i18n="infor4"><b>Público-alvo: </b> Estudantes e profissionais que desejam ingressar no mercado de tecnologia.</p>
+      </div>
+      <div class="content color2">
+        <h3 data-i18n="conta">Contabilidade</h3><br>
+        <p data-i18n="conta1"><b>Descrição: </b>O curso de Contabilidade é um programa de estudos que visa fornecer aos alunos conhecimentos e habilidades em contabilidade, finanças e gestão empresarial.</p>
+        <p data-i18n="conta2"><b>Objetivos: </b>Desenvolver habilidades em contabilidade, análise financeira, auditoria, impostos e gestão de finanças.</p>
+        <p data-i18n="conta3"><b>Público-alvo: </b> Estudantes e profissionais que desejam ingressar no mercado de contabilidade e finanças.</p>
+      </div>
+      <div class="content color3">
+        <h3 data-i18n="gesta">Gestão Empresarial</h3><br>
+        <p data-i18n="gesta1"><b>Descrição: </b> O curso de Gestão Empresarial é um programa de estudos que visa fornecer aos alunos conhecimentos e habilidades em gestão empresarial, liderança e empreendedorismo.</p> 
+        <p data-i18n="gesta2"><b>Objetivos: </b> Desenvolver habilidades em gestão de negócios, marketing, finanças, recursos humanos e estratégia empresarial.</p>
+        <p data-i18n="gesta3"><b>Público-alvo:</b> Estudantes e profissionais que desejam ingressar no mercado de gestão empresarial ou criar seu próprio negócio.</p>
+      </div>
+    </div>
+    </section><br><!----Fechamento SPA HOME--->
+    
+    
+    <div class="spa">
+      
+       <!---SPA SOBRE----->
+      <section id="sobre">
+        <h2 data-i18n="sob">Sobre</h2><br>
+        <p data-i18n="sob2">O Colégio Nossa Senhora dos Anjos é uma instituição de 
+          ensino que oferece uma educação de qualidade e formação 
+          integral para os seus alunos. Com uma equipe de professores
+          experientes e qualificados, o colégio busca proporcionar um 
+          ambiente de aprendizado acolhedor e estimulante, onde os alunos 
+          possam desenvolver suas habilidades e competências.</p>
+      </section><br><br>
+      <!----Fechamento SPA SOBRE--->
+      
+      <!---SPA PROJECTOS----->
+      <section id="projecto">
+        <h2 data-i18n="proj">Projectos</h2><br>
+        <p data-i18n="proj1">O Colégio Nossa Senhora dos Anjos tem vários 
+          projetos em andamento para melhorar a qualidade da
+          educação e proporcionar oportunidades para os alunos. 
+          Alguns dos projetos incluem:</p><br>
+
+        <h4 data-i18n="proj2">Projeto de Tecnologia</h4>
+        <p data-i18n="proj2_1">Implementação de laboratórios de informática 
+          e desenvolvimento de habilidades em programação e tecnologia para os alunos.</p><br>
+        
+        <h4 data-i18n="proj3">Projeto de Empreendedorismo</h4>
+        <p data-i18n="proj3_1">Fomento do espírito empreendedor nos alunos, com workshops e mentorias para criar e desenvolver negócios próprios.</p><br>
+        
+        <h4 data-i18n="proj4">Projeto de Responsabilidade Social</h4>
+        <p data-i18n="proj4_1">Atividades de voluntariado e serviço comunitário para os alunos, visando promover a cidadania e a responsabilidade social.</p><br>
+        
+        <h4 data-i18n="proj5">Projeto de Intercâmbio Cultural</h4>
+        <p data-i18n="proj5_1">Parcerias com instituições de ensino internacionais para promover o intercâmbio cultural e acadêmico entre os alunos.</p>
+
+        <p data-i18n="proj6">Esses projetos visam proporcionar uma educação integral e preparar os alunos para os desafios do futuro.</p>
+      </section>
+       <!----Fechamento SPA PROJECTO--->
+      
+    </div>
+  </main>
+
+  <script>
+    const translations = {
+      pt: {
+        home: "Início",
+        about: "Sobre",
+        contact: "Contacto",
+        project: "Projecto",
+        title: "Bem-vindo à CNSA",
+        text: "Conectando a tecnologia e a educação num só lugar.",
+        foter: "© 2026 - Colégio Nossa Senhora dos Anjos",
+        cursos: "Quais são os cursos disponiveis?",
+        sob: "Sobre",
+        sob2: `O Colégio Nossa Senhora dos Anjos é uma instituição de 
+          ensino que oferece uma educação de qualidade e formação 
+          integral para os seus alunos. Com uma equipe de professores
+          experientes e qualificados, o colégio busca proporcionar um 
+          ambiente de aprendizado acolhedor e estimulante, onde os alunos 
+          possam desenvolver suas habilidades e competências.`,
+        proj: "Projectos",
+        proj1: `O Colégio Nossa Senhora dos Anjos tem vários 
+          projetos em andamento para melhorar a qualidade da
+          educação e proporcionar oportunidades para os alunos. 
+          Alguns dos projetos incluem:`,
+        
+        proj2: "Projeto de Tecnologia",
+        proj2_1: `Implementação de laboratórios de informática 
+          e desenvolvimento de habilidades em programação e tecnologia para os alunos.`,
+        proj3: "Projeto de Empreendedorismo",
+        proj3_1: `Fomento do espírito empreendedor nos alunos, com workshops e mentorias para criar e desenvolver negócios próprios.`,
+        proj4: "Projeto de Responsabilidade Social",
+        proj4_1: `Atividades de voluntariado e serviço comunitário para os alunos, visando promover a cidadania e a responsabilidade social.`,
+        proj5: "Projeto de Intercâmbio Cultural",
+        proj5_1: `Parcerias com instituições de ensino internacionais para promover o intercâmbio cultural e acadêmico entre os alunos.`,
+        proj6: `Esses projetos visam proporcionar uma educação integral e preparar os alunos para os desafios do futuro.`,
+        
+        infor: "Informática",
+        infor2: "Descrição: O curso de Informática é um programa de estudos que visa fornecer aos alunos conhecimentos e habilidades em tecnologia da informação e comunicação.",
+        infor3: "Objetivos: Desenvolver habilidades em programação, desenvolvimento de software, redes de computadores, segurança da informação e gestão de sistemas.",
+        infor4: "Público-alvo: Estudantes e profissionais que desejam ingressar no mercado de tecnologia.",
+        
+        conta: "Contabilidade",
+        conta1: "Descrição: O curso de Contabilidade é um programa de estudos que visa fornecer aos alunos conhecimentos e habilidades em contabilidade, finanças e gestão empresarial.",
+        conta2: "Objetivos: Desenvolver habilidades em contabilidade, análise financeira, auditoria, impostos e gestão de finanças.",
+        conta3: "Público-alvo: Estudantes e profissionais que desejam ingressar no mercado de contabilidade e finanças.",
+        
+        gesta: "Gestão Empresarial",
+        gesta1: "Descrição: O curso de Gestão Empresarial é um programa de estudos que visa fornecer aos alunos conhecimentos e habilidades em gestão empresarial, liderança e empreendedorismo.",
+        gesta2: "Objetivos: Desenvolver habilidades em gestão de negócios, marketing, finanças, recursos humanos e estratégia empresarial.",
+        gesta3: "Público-alvo: Estudantes e profissionais que desejam ingressar no mercado de gestão empresarial ou criar seu próprio negócio.",
+        
+        endere: "Endereço: ",
+        email: "E-mail: ",
+        tele: "Telefone: "
+        
+      },
+      en: {
+        home: "Home",
+        about: "About",
+        contact: "Contact",
+        project: "Project",
+        title: "Welcome to CNSA",
+        text: "Connecting technology and education in one place.",
+        foter: "© 2026 - Our Lady of the Angels College",
+        cursos: "What are the available courses?",
+        sob: "About",
+        sob2: `Our Lady of the Angels College is an educational institution 
+        that offers quality education and comprehensive training for its students. 
+        With a team of experienced and qualified teachers, the college seeks to provide
+        a welcoming and stimulating learning environment, where students can develop their 
+        skills and competencies.`,
+        
+        proj: "Projects",
+        proj1: `Our Lady of the Angels College has several ongoing projects to improve the 
+        quality of education and provide opportunities for students. Some of the projects include:`,
+        
+        proj2: "Technology Project",
+        proj2_1: `Implementation of computer labs and development of programming and technology skills for students.`,
+        proj3: "Entrepreneurship Project",
+        proj3_1: `Fostering an entrepreneurial spirit in students, with workshops and mentorship to create and develop their own businesses.`,
+        proj4: "Social Responsibility Project",
+        proj4_1: `Volunteer activities and community service for students, aiming to promote citizenship and social responsibility.`,
+        proj5: "Cultural Exchange Project",
+        proj5_1: `Partnerships with international educational institutions to promote cultural and academic exchange among students.`,
+        proj6: `These projects aim to provide a comprehensive education and prepare students for the challenges of the future.`,
+        
+        infor: "Computer Science",
+        infor2: "Description: The Computer Science course is a study program designed to provide students with knowledge and skills in information technology and communication.",
+        infor3: "Objectives: Develop skills in programming, software development, computer networks, information security, and system management.",
+        infor4: "Target Audience: Students and professionals who want to enter the technology market",
+        
+        conta: "Accounting",
+        conta1: "Description: The Accounting course is a study program designed to provide students with knowledge and skills in accounting, finance, and business management.",
+        conta2: "Objectives: Develop skills in accounting, financial analysis, auditing, taxes, and financial management.",
+        conta3: "Target Audience: Students and professionals who want to enter the accounting and finance market.",
+        
+        gesta: "Business Management",
+        gesta1: "Description: The Business Management course is a study program designed to provide students with knowledge and skills in business management, leadership, and entrepreneurship.",
+        gesta2: "Objectives:  Develop skills in business management, marketing, finance, human resources, and business strategy.",
+        gesta3: "Target Audience: Students and professionals who want to enter the business management market or start their own business.",
+        
+        endere: "Address: ",
+        email: "Email: ",
+        tele: "Phone: "
+
+
+      }
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    const themeBtn = document.getElementById("themeBtn");
+
+    // --- Idioma ---
+    function setLanguage(lang) {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = translations[lang][key];
+      });
+      localStorage.setItem("lang", lang);
+    }
+
+    langSelect.addEventListener("change", () => {
+      setLanguage(langSelect.value);
+    });
+
+    // --- Tema ---
+    function setTheme(theme) {
+      if (theme === "dark") {
+        document.body.classList.add("dark");
+        themeBtn.textContent = "☀️";
+      } else {
+        document.body.classList.remove("dark");
+        themeBtn.textContent = "🌙";
+      }
+      localStorage.setItem("theme", theme);
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.contains("dark");
+      setTheme(isDark ? "light" : "dark");
+    });
+
+    // --- Carregar preferências ---
+    const savedLang = localStorage.getItem("lang") || "pt";
+    const savedTheme = localStorage.getItem("theme") || "light";
+
+    langSelect.value = savedLang;
+    setLanguage(savedLang);
+    setTheme(savedTheme);
+  </script>
+   <script src="chatCnsa.js"></script>
+
+  <footer>
+    
+    <section id="contato">
+      <p><b data-i18n="endere">Endereço: </b>Bairro Calemba 2 Farmácia, Luanda-Angola</p>
+       <p><b data-i18n="email">E-mail: </b>colegiodosanjos2026@gmail.com</p>
+      <p><b>Site: </b>www.colegiodosanjos.com.ao</p>
+      <p><b data-i18n="tele">Telefone: </b>+244 222 123 456</p>
+    </section>
+    <p data-i18n="foter">© 2026 - Colégio Nossa Senhora dos Anjos</p>
+  </footer>
+</body>
+</html>
